@@ -1,0 +1,17 @@
+{
+  "name": "Target_42211",
+  "description": "QQQ/IEF/GLD/GNR/SCHD style allocation using long-history proxies.",
+  "target_weights": {
+    "QQQM_proxy": 0.4,
+    "IEF_synth": 0.2,
+    "Gold": 0.2,
+    "GNR_proxy": 0.1,
+    "SCHD_proxy": 0.1
+  },
+  "user_shorthand": "qqq4_ief2_gld2_gnr1_schd1",
+  "notes": [
+    "QQQ/QQQM and SCHD/GNR ETFs do not have full 1986-present histories.",
+    "The production backtest should separate actual ETF history from long-history homologous proxies.",
+    "This config records the intended economic exposures, not exact historical ETF holdings."
+  ]
+}
