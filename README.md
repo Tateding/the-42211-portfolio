@@ -1,53 +1,93 @@
-# Multi-asset portfolio backtesting
+# The 42211 Portfolio
 
-How closely can historical asset series reproduce a portfolio of ETFs that began trading decades later? This project compares the two over their shared history, then uses the proxies to study earlier inflation and interest-rate regimes.
+**40% Nasdaq-100 · 20% intermediate Treasuries · 20% gold · 10% natural resource equities · 10% dividend equities**
 
-The [reference allocation](config/portfolio_42211.json), `Target_42211`, holds 40% Nasdaq-100 equities (QQQ/QQQM), 20% intermediate US Treasuries (IEF), 20% gold (GLD), 10% natural resource equities (GNR) and 10% dividend equities (SCHD).
+In the 1977–2026 simulation, 42211 earned **6.97% a year after inflation**. Its deepest month-end loss was **32.53%**, compared with **50.31%** for the broad US stock market. The cost of that smaller drawdown was 1.41 percentage points of annualized real return.
 
-## Where the proxies differ
+[Portfolio rules](#portfolio-rules) · [Rolling returns](#the-worst-decade) · [ETF tracker](#after-publication) · [Reproduce the figures](#reproduce-the-figures)
 
-The November 2011–May 2026 comparison uses adjusted monthly prices for QQQ, IEF, GLD, GNR and SCHD. These figures come from the documented historical run. Refreshing the data can extend the window.
+![Real compound returns versus maximum drawdown for six portfolios](docs/42211/tradeoffs.svg)
 
-| Metric | ETF portfolio | Proxy portfolio |
+## Portfolio rules
+
+Tate designed 42211 around a question raised by the [Permanent Portfolio](https://portfoliocharts.com/portfolios/permanent-portfolio/) and [All Seasons](https://portfoliocharts.com/portfolios/all-seasons-portfolio/) allocations. How much protection could a portfolio retain with 60% in equities and no dedicated cash or long-duration Treasury position?
+
+The five digits are the weights in units of ten percentage points. The model restores those weights at each month-end, reinvests distributions and uses no leverage or market signals.
+
+| Weight | Reference fund | Role and exposure |
+| ---: | --- | --- |
+| 40% | QQQ / QQQM | Nasdaq-100 companies drive growth and concentrate exposure in large growth stocks. |
+| 20% | IEF | Intermediate US Treasuries limit sensitivity to interest rates relative to long bonds. |
+| 20% | GLD | Gold provides exposure outside corporate earnings and bond coupons. |
+| 10% | GNR | Resource producers participate in commodity cycles while retaining equity risk. |
+| 10% | SCHD | Dividend-paying US companies diversify the equity allocation across styles. |
+
+The defining choice is where the last 20% goes. Resource producers and dividend stocks bring total equity exposure to 60%. Compared with a conventional 60/40 portfolio, gold replaces half the bond allocation and the equity holdings differ substantially.
+
+## The worst decade
+
+The weakest ten-year holding period still compounded at **1.31% above inflation** in the proxy model. That result covers 472 overlapping windows. The Golden Butterfly had a higher floor, while broad US equities earned more over the full period.
+
+![Ten-year rolling real returns of 42211, 60/40 and US stocks](docs/42211/decades.svg)
+
+| Monthly rebalanced model | Real CAGR | Worst 10-year real CAGR | Max drawdown |
+| --- | ---: | ---: | ---: |
+| US stocks | 8.38% | −4.98% | −50.31% |
+| **42211** | **6.97%** | **1.31%** | **−32.53%** |
+| US 60/40 | 6.30% | −1.18% | −29.23% |
+| Golden Butterfly | 6.02% | 2.09% | −18.16% |
+| All Weather variant | 5.20% | 1.56% | −28.65% |
+| Permanent Portfolio | 4.42% | 0.85% | −17.83% |
+
+March 1977 through May 2026, the common period for all models. Drawdowns use nominal USD month-end wealth. Returns use US CPI. The [benchmark definitions](backtest.py) use the US market for stocks and resource equities for the All Weather commodity sleeve. These substitutions affect the comparisons.
+
+## What could beat it?
+
+A fixed mix of **30% QQQ, 10% IEF, 30% GLD and 30% SCHD** beat 42211 on all five aggregate measures below. This challenger emerged from a retrospective search of 4,598,126 allocations at one-percentage-point increments. Its selection used the ETF period, so the comparison includes selection bias.
+
+| ETF history, November 2011 to May 2026 | 42211 | Challenger |
 | --- | ---: | ---: |
-| Real compound annual growth rate | 9.0% | 8.3% |
-| Maximum drawdown | −20.3% | −18.2% |
+| Real CAGR | 9.00% | 9.58% |
+| Annualized volatility | 10.41% | 10.28% |
+| Maximum drawdown | −20.34% | −18.93% |
+| Sharpe ratio | 1.00 | 1.06 |
+| Ulcer Index | 4.20% | 3.77% |
 
-Monthly returns had a correlation of **0.96** and annualized tracking error of **3.0%**. Even with that correlation, the proxies understated the deepest drawdown by 2.1 percentage points. The [proxy diagnostics](src/proxy_fidelity.py) compare the individual series. Monthly averaging in the gold proxy smooths price movements and lowers measured volatility.
+The ranking depends on the starting date. In the March 1990–February 2000 proxy window, 42211 led the challenger by 2.19 percentage points a year before inflation. [Compare all 544 ten-year windows](docs/42211/challenger.csv) using proxies from March 1971 and ETFs from November 2011. Negative values favor 42211.
 
-## How the start date changes the result
+## After publication
 
-For the reference portfolio, the estimated real annual growth rate was **7.2%** from 1986 and **6.3%** over the available 1971–2026 history. The earlier window includes the inflation of the 1970s. The Nasdaq series sets the earliest available date for this allocation.
+The [initial commit](https://github.com/Tateding/the-42211-portfolio/commit/c15193b5) recorded the five weights on 27 July 2026. Starting at that day's close, the model returned **−5.01%** through 16 December 2026. SPY, an S&P 500 tracker, returned **−5.58%** and QQQ returned **−6.24%**. The 0.57 percentage point lead over SPY covers fewer than five months.
 
-[backtest.py](backtest.py) compares the reference allocation with six benchmark portfolios, including the Permanent Portfolio, All Weather and Golden Butterfly. The common comparison starts in March 1977 because one benchmark requires a 30-year Treasury series.
+![Cumulative total returns since July 2026 for 42211, SPY and QQQ](docs/42211/tracker.svg)
 
-| Question | File under `outputs/` |
-| --- | --- |
-| How did each allocation perform over its available history? | `portfolio_ranking.csv` |
-| How do allocations compare over identical months? | `portfolio_ranking_common_window.csv` |
-| How did results vary across inflation and rate regimes? | `regime_metrics.csv` |
-| What did monthly contributions earn? | `dca_metrics.csv` and `dca_metrics_raw.csv` |
+This [daily model series](docs/42211/tracker.csv) uses Nasdaq closing prices and distributions reinvested on ex-dividend dates. Distribution sources include Nasdaq and Stock Analysis for [SCHD](https://stockanalysis.com/etf/schd/dividend/), [SPY](https://stockanalysis.com/etf/spy/dividend/) and [GNR](https://stockanalysis.com/etf/gnr/dividend/). It excludes taxes, trading costs and account cash flows.
 
-## Cash flows and risk measures
+## Reproduce the figures
 
-**Lump sum.** The simulation restores target weights each month. Drawdown measures the decline from a previous peak in cumulative portfolio value.
-
-**Monthly contributions.** Each deposit buys assets in target proportions. Existing holdings can drift because the simulation does not sell them to rebalance. The money-weighted return is the annualized internal rate of return on those cash flows. Deposits affect the account balance used to calculate drawdown.
-
-In the 1986–2026 run, the contribution account fell 47.1% from its peak, compared with 32.5% for the rebalanced lump sum. By September 2002 the account had accumulated years of gains, so new deposits offset only a small part of the decline. Cash flows and rebalancing both differ between these simulations.
-
-The Sharpe ratio uses excess-return volatility. Sortino downside deviation includes zero shortfalls for months above the threshold. Annual volatility uses total returns. See the [shared risk metrics](src/metrics.py) and [data sources](docs/data_sources.md).
-
-## Run the analysis
-
-Use Python 3.10 or later from the repository root. The first run needs network access for market data. Downloads are cached in `data/cache/`.
+Run from the repository root with Python 3.10 or later.
 
 ```sh
 python -m pip install numpy pandas matplotlib
+python docs/42211/charts.py
+```
+
+The chart script reads the frozen [monthly returns and inflation](docs/42211/history.csv) and daily tracker. To refresh the underlying research with network access, run
+
+```sh
 python backtest.py
 python src/institutional_report.py
 python src/etf_validation.py
 python src/proxy_fidelity.py
 ```
 
-Open `outputs/research_report.html` for the historical analysis and `outputs/etf_validation_report.html` for the shared ETF window. The validation script also writes monthly returns and metrics to CSV. The historical estimates exclude taxes, currency conversion and brokerage costs.
+Reports and diagnostic tables appear in `outputs/`. The main backtest starts in 1986. The regime analysis uses each portfolio's available history and the common-window table starts in 1977. The contribution model directs deposits to target weights without selling existing holdings, so its money-weighted returns differ from the lump-sum figures above.
+
+### How much do the proxies matter?
+
+The [long history](docs/data_sources.md) uses Nasdaq Composite price changes, synthetic Treasury returns, monthly-average gold prices, US resource industries and a high-dividend stock portfolio. The Nasdaq series omits dividends and differs from the Nasdaq-100. Averaging gold prices smooths volatility.
+
+For November 2011 through May 2026, the proxy portfolio earned 8.29% real CAGR versus 9.00% for the ETFs. Replacing each proxy as its ETF becomes available changes the March 1971–May 2026 maximum drawdown from 32.53% to **39.55%**. That sensitivity matters when interpreting the historical loss figures.
+
+[Allocation file](config/portfolio_42211.json) · [Risk measures](src/metrics.py) · [ETF validation](src/etf_validation.py)
+
