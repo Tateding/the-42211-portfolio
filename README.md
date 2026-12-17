@@ -41,20 +41,6 @@ The weakest ten-year holding period still compounded at **1.31% above inflation*
 
 March 1977 through May 2026, the common period for all models. Drawdowns use nominal USD month-end wealth. Returns use US CPI. The [benchmark definitions](backtest.py) use the US market for stocks and resource equities for the All Weather commodity sleeve. These substitutions affect the comparisons.
 
-## What could beat it?
-
-A fixed mix of **30% QQQ, 10% IEF, 30% GLD and 30% SCHD** beat 42211 on all five aggregate measures below. This challenger emerged from a retrospective search of 4,598,126 allocations at one-percentage-point increments. Its selection used the ETF period, so the comparison includes selection bias.
-
-| ETF history, November 2011 to May 2026 | 42211 | Challenger |
-| --- | ---: | ---: |
-| Real CAGR | 9.00% | 9.58% |
-| Annualized volatility | 10.41% | 10.28% |
-| Maximum drawdown | −20.34% | −18.93% |
-| Sharpe ratio | 1.00 | 1.06 |
-| Ulcer Index | 4.20% | 3.77% |
-
-The ranking depends on the starting date. In the March 1990–February 2000 proxy window, 42211 led the challenger by 2.19 percentage points a year before inflation. [Compare all 544 ten-year windows](docs/42211/challenger.csv) using proxies from March 1971 and ETFs from November 2011. Negative values favor 42211.
-
 ## After publication
 
 The [initial commit](https://github.com/Tateding/the-42211-portfolio/commit/c15193b5) recorded the five weights on 27 July 2026. Starting at that day's close, the model returned **−5.01%** through 16 December 2026. SPY, an S&P 500 tracker, returned **−5.58%** and QQQ returned **−6.24%**. The 0.57 percentage point lead over SPY covers fewer than five months.
