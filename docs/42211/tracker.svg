@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-18T04:52:22.705642</dc:date>
+    <dc:date>2026-12-18T05:03:30.287987</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -74,7 +74,7 @@ z
      <g id="line2d_6">
       <path d="M 79.2 343.239338 
 L 760.32 343.239338 
-" clip-path="url(#pce707f0dd9)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p1f9c5672b3)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_7"/>
      <g id="text_6">
@@ -85,7 +85,7 @@ L 760.32 343.239338
      <g id="line2d_8">
       <path d="M 79.2 289.259539 
 L 760.32 289.259539 
-" clip-path="url(#pce707f0dd9)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p1f9c5672b3)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_9"/>
      <g id="text_7">
@@ -96,7 +96,7 @@ L 760.32 289.259539
      <g id="line2d_10">
       <path d="M 79.2 235.279739 
 L 760.32 235.279739 
-" clip-path="url(#pce707f0dd9)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p1f9c5672b3)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_11"/>
      <g id="text_8">
@@ -107,7 +107,7 @@ L 760.32 235.279739
      <g id="line2d_12">
       <path d="M 79.2 181.29994 
 L 760.32 181.29994 
-" clip-path="url(#pce707f0dd9)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p1f9c5672b3)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_13"/>
      <g id="text_9">
@@ -118,7 +118,7 @@ L 760.32 181.29994
      <g id="line2d_14">
       <path d="M 79.2 127.320141 
 L 760.32 127.320141 
-" clip-path="url(#pce707f0dd9)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p1f9c5672b3)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_15"/>
      <g id="text_10">
@@ -129,7 +129,7 @@ L 760.32 127.320141
    <g id="line2d_16">
     <path d="M 79.2 235.279739 
 L 760.32 235.279739 
-" clip-path="url(#pce707f0dd9)" style="fill: none; stroke: #83929d; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p1f9c5672b3)" style="fill: none; stroke: #83929d; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_17">
     <path d="M 110.16 235.279739 
@@ -233,7 +233,7 @@ L 707.557183 300.013755
 L 720.638873 313.908161 
 L 724.999437 322.257479 
 L 729.36 302.596182 
-" clip-path="url(#pce707f0dd9)" style="fill: none; stroke: #cb7025; stroke-width: 1.5; stroke-linecap: square"/>
+" clip-path="url(#p1f9c5672b3)" style="fill: none; stroke: #cb7025; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="line2d_18">
     <path d="M 110.16 235.279739 
@@ -337,7 +337,7 @@ L 707.557183 282.096992
 L 720.638873 293.606642 
 L 724.999437 306.580624 
 L 729.36 295.480987 
-" clip-path="url(#pce707f0dd9)" style="fill: none; stroke: #36496a; stroke-width: 1.5; stroke-linecap: square"/>
+" clip-path="url(#p1f9c5672b3)" style="fill: none; stroke: #36496a; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="line2d_19">
     <path d="M 110.16 235.279739 
@@ -441,7 +441,7 @@ L 707.557183 279.079728
 L 720.638873 290.131933 
 L 724.999437 293.998175 
 L 729.36 289.37129 
-" clip-path="url(#pce707f0dd9)" style="fill: none; stroke: #007866; stroke-width: 2.6; stroke-linecap: square"/>
+" clip-path="url(#p1f9c5672b3)" style="fill: none; stroke: #007866; stroke-width: 2.6; stroke-linecap: square"/>
    </g>
    <g id="legend_1">
     <g id="line2d_20">
@@ -474,14 +474,14 @@ L 500.434687 404.950125
    </g>
   </g>
   <g id="text_14">
-   <text style="font-weight: 700; font-size: 21px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172f42" x="43.56" y="47.52" transform="rotate(-0 43.56 47.52)">Since the first public repository date</text>
+   <text style="font-weight: 700; font-size: 21px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172f42" x="43.56" y="47.52" transform="rotate(-0 43.56 47.52)">42211, SPY and QQQ since publication</text>
   </g>
   <g id="text_15">
    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172f42" x="43.56" y="79.92" transform="rotate(-0 43.56 79.92)">27 July to 16 December 2026   /   Cumulative USD total return   /   Model portfolio</text>
   </g>
  </g>
  <defs>
-  <clipPath id="pce707f0dd9">
+  <clipPath id="p1f9c5672b3">
    <rect x="79.2" y="99.36" width="681.12" height="263.52"/>
   </clipPath>
  </defs>

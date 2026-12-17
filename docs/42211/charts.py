@@ -34,8 +34,8 @@ def panel(title, subtitle, size=(11, 5.6)):
     ax.tick_params(length=0, pad=7)
     return fig, ax
 
-fig, ax = panel('How much growth came with each drawdown?',
-                'March 1977 to May 2026   /   Monthly proxies   /   Higher returns and shallower losses are preferable')
+fig, ax = panel('Growth and drawdown across six portfolios',
+                'March 1977 to May 2026   /   Monthly proxies   /   Real returns and nominal peak-to-trough losses')
 for (key, label), color in zip(labels.items(), colors):
     loss = -drawdown[key].min()
     ax.scatter(loss, annual[key], s=155 if key == 'Target_42211' else 75, color=color)
@@ -53,18 +53,56 @@ def lines(frame, title, subtitle, name):
     for i, column in enumerate(frame):
         ax.plot(frame.index, frame[column], color=colors[i], lw=2.6 if i == 0 else 1.5,
                 label=column, zorder=5-i)
+    if name == 'decades.svg':
+        low = frame['42211'].idxmin()
+        ax.annotate('Jan 2009: +1.31%', (low, frame.loc[low, '42211']),
+                    xytext=(-145,-42), textcoords='offset points', color=colors[0],
+                    arrowprops={'arrowstyle':'->', 'color':colors[0]})
     ax.axhline(0, color='#83929D', lw=.8)
     ax.yaxis.set_major_formatter(mt.PercentFormatter(1,0))
     ax.legend(loc='upper center', bbox_to_anchor=(.5,-.10), ncol=4, frameon=False)
     fig.savefig(root / name)
 
 lines(ten[list(labels)[:3]].dropna().rename(columns=labels),
-      'The return on each ten-year holding period',
-      'Annualized after inflation   /   Each point marks the end of a decade   /   Historical proxies',
+      'Real returns across 472 rolling ten-year periods',
+      'Annualized after inflation   /   Overlapping ten-year periods   /   Historical proxies',
       'decades.svg')
 tracker = pd.read_csv(root / 'tracker.csv', index_col=0, parse_dates=True)
-lines(tracker - 1, 'Since the first public repository date',
+lines(tracker - 1, '42211, SPY and QQQ since publication',
       '27 July to 16 December 2026   /   Cumulative USD total return   /   Model portfolio',
       'tracker.svg')
-print(pd.concat([annual, drawdown.min(), ten.min()], axis=1).round(5))
+from matplotlib.colors import LinearSegmentedColormap
 
+peers = ['Permanent_Browne', 'Golden_Butterfly', 'All_Weather',
+         'US_market_60_40', 'Buffett_90_10', 'US_market']
+labels['Buffett_90_10'] = 'Buffett 90/10'
+shares = {}
+for years in [5, 10, 15, 20]:
+    months = years * 12
+    growth = (real / real.shift(months, fill_value=1)).iloc[months-1:]
+    shares[years] = growth[peers].lt(growth.Target_42211, axis=0).mean()
+matrix = pd.DataFrame(shares)
+fig, ax = panel('How often did 42211 finish ahead?',
+                'Share of matching holding periods with higher ending wealth   /   March 1977 to May 2026')
+fig.subplots_adjust(left=.27, top=.70, bottom=.08)
+palette = LinearSegmentedColormap.from_list('shares', ['#CF7940','#F5F2EB','#006958'])
+ax.imshow(matrix, cmap=palette, vmin=0, vmax=1, aspect='auto')
+ax.grid(False)
+ax.set_yticks(range(len(peers)), [labels[key] for key in peers])
+ax.set_xticks(range(4), [f'{year} years' for year in shares])
+ax.xaxis.tick_top()
+for (row, col), value in np.ndenumerate(matrix.values):
+    ax.text(col, row, f'{value:.1%}', ha='center', va='center', weight='bold',
+            color='white' if value > .78 else '#142E40')
+fig.savefig(root / 'horizons.svg')
+
+fig = plt.figure(figsize=(11, 1.55), facecolor='#F7F9F8')
+left = .02
+for fund, weight, color in zip(['QQQ', 'IEF', 'GLD', 'GNR', 'SCHD'], [40,20,20,10,10],
+                               ['#153652','#426889','#946619','#82513C','#006958']):
+    width = weight * .0096
+    fig.add_artist(plt.Rectangle((left,.1),width-.003,.8,transform=fig.transFigure,color=color))
+    fig.text(left+.014,.58,f'{weight}%',color='white',size=19,weight='bold')
+    fig.text(left+.014,.25,fund,color='white',size=13)
+    left += width
+fig.savefig(root / 'allocation.svg')

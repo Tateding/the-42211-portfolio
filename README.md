@@ -1,18 +1,20 @@
 # The 42211 Portfolio
 
-**40% Nasdaq-100 · 20% intermediate Treasuries · 20% gold · 10% natural resource equities · 10% dividend equities**
+Tate designed 42211 for investors who want to keep 60% in equities but are willing to give up some upside for a smaller loss in a prolonged bear market. The five digits give the target weights in ten-percentage-point increments.
 
-In the 1977–2026 simulation, 42211 earned **6.97% a year after inflation**. Its deepest month-end loss was **32.53%**, compared with **50.31%** for the broad US stock market. The cost of that smaller drawdown was 1.41 percentage points of annualized real return.
+![40% QQQ, 20% IEF, 20% GLD, 10% GNR and 10% SCHD](docs/42211/allocation.svg)
 
-[Portfolio rules](#portfolio-rules) · [Rolling returns](#the-worst-decade) · [ETF tracker](#after-publication) · [Reproduce the figures](#reproduce-the-figures)
+**The hardest ten years began in February 1999.** An investor who held through January 2009 would have seen $10,000 grow to about $11,391 in purchasing power under the 42211 model. Over those same months, a conventional 60/40 mix ended near $9,147 and broad US stocks near $6,448.
 
-![Real compound returns versus maximum drawdown for six portfolios](docs/42211/tradeoffs.svg)
+These are historical simulations using monthly proxies. The [ETF tracker](#after-publication) starts in July 2026.
 
 ## Portfolio rules
 
-Tate designed 42211 around a question raised by the [Permanent Portfolio](https://portfoliocharts.com/portfolios/permanent-portfolio/) and [All Seasons](https://portfoliocharts.com/portfolios/all-seasons-portfolio/) allocations. How much protection could a portfolio retain with 60% in equities and no dedicated cash or long-duration Treasury position?
+The [Permanent Portfolio](https://portfoliocharts.com/portfolios/permanent-portfolio/) reserves half its capital for cash and long Treasuries. The [All Seasons allocation](https://portfoliocharts.com/portfolios/all-seasons-portfolio/) also relies heavily on long bonds. 42211 takes a different route. It keeps 20% in intermediate Treasuries and 20% in gold, leaving room for a larger equity position.
 
-The five digits are the weights in units of ten percentage points. The model restores those weights at each month-end, reinvests distributions and uses no leverage or market signals.
+Within equities, two dollars go to the Nasdaq-100 for every dollar split between resource producers and dividend stocks. All three holdings can fall together in a stock market selloff. The resource allocation also brings company-specific risks that commodity futures would avoid.
+
+The model rebalances monthly, reinvests distributions and uses no leverage or market signals.
 
 | Weight | Reference fund | Role and exposure |
 | ---: | --- | --- |
@@ -22,13 +24,11 @@ The five digits are the weights in units of ten percentage points. The model res
 | 10% | GNR | Resource producers participate in commodity cycles while retaining equity risk. |
 | 10% | SCHD | Dividend-paying US companies diversify the equity allocation across styles. |
 
-The defining choice is where the last 20% goes. Resource producers and dividend stocks bring total equity exposure to 60%. Compared with a conventional 60/40 portfolio, gold replaces half the bond allocation and the equity holdings differ substantially.
+## Growth and drawdown
 
-## The worst decade
+From March 1977 through May 2026, 42211 compounded at **6.97% after inflation**. It earned 0.67 percentage points more per year than 60/40 and suffered a drawdown 3.30 points deeper. Against US stocks, it gave up 1.41 points of annual return and reduced the maximum drawdown by 17.78 points.
 
-The weakest ten-year holding period still compounded at **1.31% above inflation** in the proxy model. That result covers 472 overlapping windows. The Golden Butterfly had a higher floor, while broad US equities earned more over the full period.
-
-![Ten-year rolling real returns of 42211, 60/40 and US stocks](docs/42211/decades.svg)
+![Real compound returns versus maximum drawdown](docs/42211/tradeoffs.svg)
 
 | Monthly rebalanced model | Real CAGR | Worst 10-year real CAGR | Max drawdown |
 | --- | ---: | ---: | ---: |
@@ -40,6 +40,18 @@ The weakest ten-year holding period still compounded at **1.31% above inflation*
 | Permanent Portfolio | 4.42% | 0.85% | −17.83% |
 
 March 1977 through May 2026, the common period for all models. Drawdowns use nominal USD month-end wealth. Returns use US CPI. The [benchmark definitions](backtest.py) use the US market for stocks and resource equities for the All Weather commodity sleeve. These substitutions affect the comparisons.
+
+## How much did the entry date matter?
+
+42211 finished ahead of the Golden Butterfly in **71.9% of twenty-year periods**. Against US stocks, it finished ahead in only 35.5%. Investors who held through long equity rallies paid a substantial opportunity cost for the gold and Treasury positions.
+
+![Percentage of matched periods in which 42211 finished ahead of each benchmark](docs/42211/horizons.svg)
+
+The 60/40 comparison changes with the horizon. Despite a higher full-period return, 42211 led in just 44.3% of ten-year windows. Counting wins gives a narrow victory the same weight as a large one. Fund a portfolio just before the dot-com crash, for instance, and the size of the difference becomes clear.
+
+![Rolling ten-year returns after inflation](docs/42211/decades.svg)
+
+The lowest annualized real return for 42211 was **+1.31%**. Golden Butterfly had a higher minimum of +2.09%. Each point moves the starting date forward one month, so adjacent observations share 119 months of returns. The 472 windows describe historical experience and cannot be treated as independent trials.
 
 ## After publication
 

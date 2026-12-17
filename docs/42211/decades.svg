@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-18T04:52:22.561887</dc:date>
+    <dc:date>2026-12-18T05:03:30.224406</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -92,7 +92,7 @@ z
      <g id="line2d_9">
       <path d="M 79.2 351.079086 
 L 760.32 351.079086 
-" clip-path="url(#p87c2b5fdef)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pfd7089ab69)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_10"/>
      <g id="text_9">
@@ -103,7 +103,7 @@ L 760.32 351.079086
      <g id="line2d_11">
       <path d="M 79.2 295.139637 
 L 760.32 295.139637 
-" clip-path="url(#p87c2b5fdef)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pfd7089ab69)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_12"/>
      <g id="text_10">
@@ -114,7 +114,7 @@ L 760.32 295.139637
      <g id="line2d_13">
       <path d="M 79.2 239.200189 
 L 760.32 239.200189 
-" clip-path="url(#p87c2b5fdef)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pfd7089ab69)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_14"/>
      <g id="text_11">
@@ -125,7 +125,7 @@ L 760.32 239.200189
      <g id="line2d_15">
       <path d="M 79.2 183.26074 
 L 760.32 183.26074 
-" clip-path="url(#p87c2b5fdef)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pfd7089ab69)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_16"/>
      <g id="text_12">
@@ -136,7 +136,7 @@ L 760.32 183.26074
      <g id="line2d_17">
       <path d="M 79.2 127.321291 
 L 760.32 127.321291 
-" clip-path="url(#p87c2b5fdef)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pfd7089ab69)" style="fill: none; stroke: #dae2e5; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_18"/>
      <g id="text_13">
@@ -147,7 +147,7 @@ L 760.32 127.321291
    <g id="line2d_19">
     <path d="M 79.2 295.139637 
 L 760.32 295.139637 
-" clip-path="url(#p87c2b5fdef)" style="fill: none; stroke: #83929d; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pfd7089ab69)" style="fill: none; stroke: #83929d; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_20">
     <path d="M 110.16 207.925651 
@@ -604,7 +604,19 @@ L 726.725474 235.668849
 L 728.021142 229.652629 
 L 729.36 227.589846 
 L 729.36 227.589846 
-" clip-path="url(#p87c2b5fdef)" style="fill: none; stroke: #cb7025; stroke-width: 1.5; stroke-linecap: square"/>
+" clip-path="url(#pfd7089ab69)" style="fill: none; stroke: #cb7025; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 385.574975 310.563905 
+Q 419.878118 295.908623 453.153126 281.692589 
+" style="fill: none; stroke: #007866; stroke-linecap: round"/>
+    <path d="M 447.796185 281.371373 
+L 453.153126 281.692589 
+L 449.681989 285.785412 
+" style="fill: none; stroke: #007866; stroke-linecap: round"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007866" x="311.017125" y="322.469007" transform="rotate(-0 311.017125 322.469007)">Jan 2009: +1.31%</text>
    </g>
    <g id="line2d_21">
     <path d="M 110.16 181.236566 
@@ -1064,7 +1076,7 @@ L 726.725474 178.864723
 L 728.021142 168.237737 
 L 729.36 164.408865 
 L 729.36 164.408865 
-" clip-path="url(#p87c2b5fdef)" style="fill: none; stroke: #36496a; stroke-width: 1.5; stroke-linecap: square"/>
+" clip-path="url(#pfd7089ab69)" style="fill: none; stroke: #36496a; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="line2d_22">
     <path d="M 110.16 208.558376 
@@ -1518,7 +1530,7 @@ L 726.725474 189.814288
 L 728.021142 184.487553 
 L 729.36 183.249127 
 L 729.36 183.249127 
-" clip-path="url(#p87c2b5fdef)" style="fill: none; stroke: #007866; stroke-width: 2.6; stroke-linecap: square"/>
+" clip-path="url(#pfd7089ab69)" style="fill: none; stroke: #007866; stroke-width: 2.6; stroke-linecap: square"/>
    </g>
    <g id="legend_1">
     <g id="line2d_23">
@@ -1527,7 +1539,7 @@ L 291.825937 404.950125
 L 303.825937 404.950125 
 " style="fill: none; stroke: #007866; stroke-width: 2.6; stroke-linecap: square"/>
     </g>
-    <g id="text_14">
+    <g id="text_15">
      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172f42" x="313.425937" y="409.150125" transform="rotate(-0 313.425937 409.150125)">42211</text>
     </g>
     <g id="line2d_24">
@@ -1536,7 +1548,7 @@ L 387.600937 404.950125
 L 399.600937 404.950125 
 " style="fill: none; stroke: #36496a; stroke-width: 1.5; stroke-linecap: square"/>
     </g>
-    <g id="text_15">
+    <g id="text_16">
      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172f42" x="409.200938" y="409.150125" transform="rotate(-0 409.200938 409.150125)">US stocks</text>
     </g>
     <g id="line2d_25">
@@ -1545,20 +1557,20 @@ L 503.511562 404.950125
 L 515.511562 404.950125 
 " style="fill: none; stroke: #cb7025; stroke-width: 1.5; stroke-linecap: square"/>
     </g>
-    <g id="text_16">
+    <g id="text_17">
      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172f42" x="525.111562" y="409.150125" transform="rotate(-0 525.111562 409.150125)">60/40</text>
     </g>
    </g>
   </g>
-  <g id="text_17">
-   <text style="font-weight: 700; font-size: 21px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172f42" x="43.56" y="47.52" transform="rotate(-0 43.56 47.52)">The return on each ten-year holding period</text>
-  </g>
   <g id="text_18">
-   <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172f42" x="43.56" y="79.92" transform="rotate(-0 43.56 79.92)">Annualized after inflation   /   Each point marks the end of a decade   /   Historical proxies</text>
+   <text style="font-weight: 700; font-size: 21px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172f42" x="43.56" y="47.52" transform="rotate(-0 43.56 47.52)">Real returns across 472 rolling ten-year periods</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172f42" x="43.56" y="79.92" transform="rotate(-0 43.56 79.92)">Annualized after inflation   /   Overlapping ten-year periods   /   Historical proxies</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p87c2b5fdef">
+  <clipPath id="pfd7089ab69">
    <rect x="79.2" y="99.36" width="681.12" height="263.52"/>
   </clipPath>
  </defs>
